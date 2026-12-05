@@ -1,3 +1,4 @@
 [
-  {"ruta": "/80/", "titulo": "Qué te puedes saltar de este tema", "firma": "y qué no", "frase": "Te paso la web con la que ordeno mis apuntes como los mira quien me corrige: lo imprescindible, lo que sube nota y lo que puedo dejar para después. Con tus apuntes y en 10 minutos.", "imagen": "/80/img/portada.jpg"}
+  {"seccion": "cursos", "ruta": "https://reserva.nilmarrugat.com/pau-reserva", "etiqueta": "Reservas del 20 al 27 de diciembre", "titulo": "Curso PAU 20/80", "frase": "Módulo 1, «Arranca antes de que apriete»: cómo me pongo antes, tengo el material listo con mis apuntes sin perder tardes y me examino antes del examen.", "imagen": "/img/curso-pau-20-80.jpg", "boton": "Ver el curso", "precio": "<b>Reservar es gratis</b> · <span>desde 19 € si sale</span>"},
+  {"ruta": "/80/", "titulo": "Qué te puedes saltar de este tema", "firma": "y qué no", "frase": "Te paso la web con la que ordeno mis apuntes como los mira quien me corrige: lo imprescindible, lo que sube nota y lo que puedo dejar para después. Con tus apuntes y en 10 minutos.", "imagen": "/80/img/portada.jpg", "seccion": "gratis", "boton": "Lo quiero gratis"}
 ]

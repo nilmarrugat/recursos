@@ -3,115 +3,239 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Recursos gratis · TMV | Tu Mejor Versión</title>
-<meta name="description" content="Las webs gratis que he montado con lo que me funciona. Coge la que te sirva.">
-<meta property="og:title" content="Recursos gratis · TMV">
-<meta property="og:description" content="Las webs gratis que he montado con lo que me funciona. Coge la que te sirva.">
+<title>Recursos y cursos · TMV | Tu Mejor Versión</title>
+<meta name="description" content="Todo lo que he montado con lo que me funciona: cursos para ir a fondo y recursos gratis para empezar hoy.">
+<meta property="og:title" content="Recursos y cursos · TMV">
+<meta property="og:description" content="Todo lo que he montado con lo que me funciona: cursos para ir a fondo y recursos gratis para empezar hoy.">
 <meta name="theme-color" content="#F7EFE3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cal+Sans&family=Inter:wght@400;500;700&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cal+Sans&family=Inter:wght@400;500;600;700&family=Mr+Dafoe&display=swap" rel="stylesheet">
 <style>
 :root{
   --papel:#F7EFE3; --tinta:#2B1D14; --texto:#4A3829; --gris:#7C6857; --linea:#E9DBC7;
-  --tarjeta:#FFFAF2; --brasa:#3A2416; --naranja:#EB7018; --fluor:#F8C043; --azul:#2F80ED;
+  --tarjeta:#FFFAF2; --brasa:#3A2416; --fluor:#F8C043; --azul:#2F80ED;
+  --claro:#EB7018;            /* naranja de «con un sistema»: recursos gratis */
+  --oscuro:#A43A0D;           /* naranja oscuro de la página del curso: cursos */
+  --oscuro-hover:#7F2C08;
+  --sombra:0 1px 0 rgba(255,255,255,.75) inset,0 22px 44px -28px rgba(110,52,12,.5);
+  --sombra-alta:0 1px 0 rgba(255,255,255,.75) inset,0 34px 60px -30px rgba(110,52,12,.6);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;overflow-x:clip}
-body{background:var(--papel);color:var(--tinta);font:400 17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--papel);color:var(--tinta);font:400 17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--azul);outline-offset:2px;border-radius:6px}
-.envoltura{max-width:1180px;width:100%;margin:0 auto;padding:0 22px;flex:1}
-.barra{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-.marca{font-family:"Archivo Black";font-size:15px;letter-spacing:-.03em;text-decoration:none}
-.marca span{color:var(--naranja)}
-.barra small{font-size:14px;color:var(--gris)}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:8px}
+.envoltura{max-width:1180px;width:100%;margin:0 auto;padding:0 22px}
 
-.portada{position:relative;padding:36px 0 48px}
-.portada::before{content:"";position:absolute;right:-8%;top:-10%;width:70%;height:130%;pointer-events:none;background:radial-gradient(closest-side,rgba(248,192,67,.22),rgba(235,112,24,.08) 55%,transparent 75%);z-index:-1}
-h1{font-family:"Archivo Black";font-weight:400;font-size:clamp(48px,9vw,96px);line-height:.92;letter-spacing:-.07em}
-.firma{font-family:"Mr Dafoe";color:var(--naranja);font-size:clamp(46px,7vw,80px);line-height:1;display:inline-block;transform:rotate(-4deg);margin:-10px 0 0 4px}
-.entradilla{max-width:40ch;margin-top:18px;font-size:19px;color:var(--texto)}
-.redes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.redes a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;background:var(--tarjeta);border:1.5px solid var(--linea);border-radius:999px;padding:10px 18px;transition:border-color .15s,transform .1s}
-.redes a:hover{border-color:var(--tinta)}
-.redes a:active{transform:scale(.97)}
-.redes svg{width:18px;height:18px;flex:none}
-.redes a span{font-weight:400;color:var(--gris)}
+/* Barra */
+.barra{position:sticky;top:0;z-index:40;background:transparent;border-bottom:1px solid transparent;transition:background-color .25s,border-color .25s,-webkit-backdrop-filter .25s,backdrop-filter .25s}
+.barra.con-linea{background:rgba(247,239,227,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:var(--linea)}
+.barra .envoltura{display:flex;justify-content:space-between;align-items:center;height:64px}
+.marca{font-family:"Archivo Black";font-size:15px;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.marca span{color:var(--claro)}
+.atajos{display:flex;gap:6px}
+.atajos a{white-space:nowrap;font-size:14px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;transition:background-color .15s}
+.atajos a:hover{background:rgba(233,219,199,.7)}
+.atajos .a-cursos{color:var(--oscuro)}
+.atajos .a-gratis{color:var(--claro)}
 
-.lista{border-top:1px solid var(--linea);padding:48px 0 64px;position:relative;isolation:isolate}
-.lista::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(820px,120vw);aspect-ratio:1;top:-120px;left:-260px;background:radial-gradient(closest-side,rgba(248,192,67,.20),rgba(235,112,24,.07) 55%,transparent 78%)}
-h2{font-family:"Cal Sans";font-weight:400;font-size:clamp(26px,4vw,36px);line-height:1.08;margin-bottom:22px}
-.tarjetas{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));list-style:none}
-.tarjeta{display:flex;flex-direction:column;height:100%;text-decoration:none;background:var(--tarjeta);border:1px solid var(--linea);border-radius:20px;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 18px 40px -26px rgba(120,60,15,.45);transition:border-color .15s,transform .15s}
-.tarjeta:hover{border-color:var(--tinta);transform:translateY(-2px)}
-.tarjeta:active{transform:scale(.98)}
-.tarjeta figure{aspect-ratio:4/3;background:var(--linea);overflow:hidden}
-.tarjeta img{width:100%;height:100%;object-fit:cover;display:block}
-.tarjeta-cuerpo{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.tarjeta h3{font-family:"Cal Sans";font-weight:400;font-size:23px;line-height:1.12}
-.tarjeta h3 .firma{font-size:34px;margin:0 0 0 2px;vertical-align:-2px}
+/* Portada */
+.portada{position:relative;isolation:isolate;padding:56px 0 64px}
+.portada::before{content:"";position:absolute;right:-12%;top:-55%;width:72%;height:170%;pointer-events:none;z-index:-1;background:radial-gradient(closest-side,rgba(248,192,67,.24),rgba(235,112,24,.09) 55%,transparent 76%)}
+.antetitulo{margin-left:calc(3px + .054 * clamp(56px,10vw,112px));display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--gris)}
+.antetitulo img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:58% 30%;box-shadow:0 0 0 2px var(--tarjeta),0 0 0 3px var(--linea)}
+h1{margin-top:22px;font-family:"Archivo Black";font-weight:400;font-size:clamp(56px,10vw,112px);line-height:.9;letter-spacing:-.07em}
+.firma{font-family:"Mr Dafoe";color:var(--claro);font-weight:400;font-size:clamp(48px,7.4vw,86px);line-height:1;display:inline-block;transform:rotate(-4deg);margin:1px 0 0 6px}
+.entradilla{max-width:42ch;margin-top:22px;font-size:clamp(18px,1.9vw,20px);color:var(--texto)}
+.portada-pie{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;color:#fff;background:var(--oscuro);box-shadow:0 10px 24px -14px rgba(164,58,13,.9);transition:background-color .15s,transform .15s}
+.boton:hover{background:var(--oscuro-hover)}
+.boton:active{transform:scale(.98)}
+.redes{display:flex;gap:8px}
+.redes a{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--tarjeta);border:1px solid var(--linea);transition:transform .15s,box-shadow .15s}
+.redes a:hover{transform:translateY(-2px);box-shadow:var(--sombra)}
+.redes svg{width:20px;height:20px}
+
+/* Secciones */
+.seccion{position:relative;isolation:isolate;padding:64px 0 72px;border-top:1px solid var(--linea)}
+.seccion::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(860px,125vw);aspect-ratio:1;top:-140px}
+.s-cursos::before{left:-300px;background:radial-gradient(closest-side,rgba(164,58,13,.13),rgba(164,58,13,.045) 55%,transparent 78%)}
+.s-gratis::before{right:-300px;background:radial-gradient(closest-side,rgba(248,192,67,.24),rgba(235,112,24,.09) 55%,transparent 78%)}
+.cabecera{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;margin-bottom:28px}
+.etiq{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.s-cursos .etiq{color:var(--oscuro)}
+.s-gratis .etiq{color:var(--claro)}
+h2{margin-top:6px;font-family:"Cal Sans";font-weight:400;font-size:clamp(32px,4.6vw,48px);line-height:1.02;letter-spacing:-.025em;word-spacing:.08em}
+.sub{max-width:36ch;color:var(--gris);font-size:16px}
+
+/* Tarjetas */
+.tarjetas{display:grid;gap:20px;list-style:none}
+
+.tarjeta{display:flex;flex-direction:column;height:100%;text-decoration:none;background:var(--tarjeta);border:1.5px solid var(--claro);border-radius:22px;overflow:hidden;box-shadow:var(--sombra);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.tarjeta:hover{transform:translateY(-4px);box-shadow:var(--sombra-alta)}
+.tarjeta:active{transform:translateY(-1px) scale(.99)}
+.es-curso{border:2px solid var(--oscuro)}
+.tarjeta figure{position:relative;aspect-ratio:4/3;background:var(--linea);overflow:hidden}
+.tarjeta img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tarjeta:hover img{transform:scale(1.03)}
+.cuerpo{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 11px 4px 9px}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.es-curso .chip{color:var(--oscuro);background:rgba(164,58,13,.09)}
+.es-gratis .chip{color:#B4520A;background:rgba(235,112,24,.12)}
+.tarjeta h3{font-family:"Cal Sans";font-weight:400;font-size:25px;line-height:1.1;letter-spacing:-.015em}
+.tarjeta h3 .firma{font-size:36px;margin:0 0 0 2px;vertical-align:-3px}
 .tarjeta p{color:var(--texto);font-size:16px}
-.tarjeta .ver{margin-top:auto;padding-top:6px;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.tarjeta .precio{font-size:14px;font-weight:600;color:var(--gris)}
+.precio b{color:var(--tinta)}
+.precio span{white-space:nowrap}
+.ver{margin-top:auto;padding-top:6px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.ver svg{width:18px;height:18px;transition:transform .2s}
+.tarjeta:hover .ver svg{transform:translateX(4px)}
+.es-curso .ver{align-self:flex-start;color:#fff;background:var(--oscuro);padding:12px 18px;border-radius:12px;margin-top:6px}
+.es-curso:hover .ver{background:var(--oscuro-hover)}
+.es-gratis .ver{color:var(--claro)}
 .vacio{color:var(--gris)}
+@media(min-width:820px){
+  .tarjeta{flex-direction:row;min-height:360px}
+  .tarjeta figure{flex:0 0 52%;aspect-ratio:auto}
+  .tarjeta .cuerpo{padding:38px 40px;justify-content:center;gap:14px}
+  .tarjeta h3{font-size:34px}
+  .tarjeta h3 .firma{font-size:46px}
+  .tarjeta p{font-size:17px;max-width:44ch}
+}
 
-footer{padding:44px 22px;text-align:center;color:var(--gris);font-size:14px;border-top:1px solid var(--linea)}
-@media(max-width:600px){.portada{padding:20px 0 32px}.entradilla{font-size:18px}.redes a{flex:1;justify-content:center;padding:10px 12px}.redes a b{display:none}.redes a span{color:var(--tinta);font-weight:700}.lista{padding:32px 0 48px}h2{margin-bottom:16px}.tarjetas{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Pie */
+footer{border-top:1px solid var(--linea);padding:36px 0 44px;color:var(--gris);font-size:14px}
+footer .envoltura{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.pie-marca{font-family:"Archivo Black";font-size:15px;letter-spacing:-.03em;color:var(--tinta)}
+.pie-marca span{color:var(--claro)}
+footer .priv{font-style:italic}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline;text-underline-offset:3px}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+
+/* Entrada suave de las tarjetas (un solo momento animado) */
+.aparece{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.aparece.visto{opacity:1;transform:none}
+
+@media(max-width:600px){
+  .barra .envoltura{height:58px}
+  .atajos{gap:0}
+  .atajos a{font-size:13px;padding:6px 6px}
+  .portada-pie{flex-direction:column;align-items:stretch;gap:12px}
+  .boton{width:100%}
+  .redes{justify-content:center}
+  .portada{padding:34px 0 44px}
+  h1{margin-top:18px}
+  .seccion{padding:44px 0 52px}
+  .cabecera{margin-bottom:20px}
+  .cuerpo{padding:20px 20px 22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.aparece{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="envoltura">
-  <header class="barra">
+<header class="barra" id="barra">
+  <div class="envoltura">
     <a class="marca" href="/">TMV <span>|</span> Tu Mejor Versión</a>
-    <small>Recursos gratuitos</small>
-  </header>
+    <nav class="atajos" aria-label="Secciones"><a class="a-cursos" href="#cursos">Cursos</a><a class="a-gratis" href="#gratis">Gratis</a></nav>
+  </div>
+</header>
 
-  <section class="portada">
-    <h1>Recursos</h1>
-    <span class="firma">gratis</span>
-    <p class="entradilla">Las webs gratis que he montado con lo que me funciona. Coge la que te sirva.</p>
-    <nav class="redes" aria-label="Redes">
-      <a href="https://www.youtube.com/@TMV_podcast" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EB7018" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8Z"/><path fill="#FFFAF2" d="m9.7 15.3 5.8-3.3-5.8-3.3z"/></svg>
-        <b>YouTube</b> <span>@TMV_podcast</span>
-      </a>
-      <a href="https://www.instagram.com/tmv_podcast/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#EB7018" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="#EB7018"/></svg>
-        <b>Instagram</b> <span>@tmv_podcast</span>
-      </a>
-    </nav>
+<main>
+  <div class="envoltura">
+    <section class="portada">
+      <p class="antetitulo"><img src="/80/img/portada.jpg" alt="" width="34" height="34">Nil Marrugat</p>
+      <h1>Estudia</h1>
+      <span class="firma">con un sistema.</span>
+      <p class="entradilla">Aquí está todo lo que he montado con lo que me funciona. Cursos para ir a fondo y recursos gratis para empezar hoy.</p>
+      <div class="portada-pie">
+        <a class="boton" href="#cursos">Ver los cursos</a>
+        <nav class="redes" aria-label="Redes">
+          <a href="https://www.youtube.com/@TMV_podcast" target="_blank" rel="noopener" aria-label="YouTube @TMV_podcast">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EB7018" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8Z"/><path fill="#FFFAF2" d="m9.7 15.3 5.8-3.3-5.8-3.3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/tmv_podcast/" target="_blank" rel="noopener" aria-label="Instagram @tmv_podcast">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#EB7018" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="#EB7018"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@tmv_podcast" target="_blank" rel="noopener" aria-label="TikTok @tmv_podcast">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EB7018" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3.1c-1.4.1-2.6-.3-3.9-1.1v5.9c0 3.8-2.6 6.3-6.2 6.3-3.4 0-5.9-2.5-5.9-5.8 0-3.6 2.9-6.1 6.7-5.7v3.2c-1.8-.3-3.4.6-3.4 2.5 0 1.5 1.1 2.6 2.6 2.6 1.7 0 2.8-1 2.8-3.4V3h3.4Z"/></svg>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </div>
+
+  <section class="seccion s-cursos" id="cursos" aria-labelledby="t-cursos">
+    <div class="envoltura">
+      <div class="cabecera">
+        <div><span class="etiq">Para ir a fondo</span><h2 id="t-cursos">Cursos</h2></div>
+        <p class="sub">Mi sistema entero, paso a paso.</p>
+      </div>
+      <ul class="tarjetas" data-seccion="cursos"></ul>
+      <noscript><p class="vacio">Activa JavaScript para ver la lista, o entra directo en <a href="https://reserva.nilmarrugat.com/pau-reserva">el curso PAU 20/80</a>.</p></noscript>
+    </div>
   </section>
 
-  <section class="lista" aria-labelledby="t-lista">
-    <h2 id="t-lista">Elige uno</h2>
-    <ul class="tarjetas" id="tarjetas"></ul>
-    <noscript><p class="vacio">Activa JavaScript para ver la lista, o entra directo en <a href="/80/">/80/</a>.</p></noscript>
+  <section class="seccion s-gratis" id="gratis" aria-labelledby="t-gratis">
+    <div class="envoltura">
+      <div class="cabecera">
+        <div><span class="etiq">Para empezar hoy</span><h2 id="t-gratis">Recursos gratis</h2></div>
+        <p class="sub">Dejas tu correo, lo confirmas y es tuyo.</p>
+      </div>
+      <ul class="tarjetas" data-seccion="gratis"></ul>
+      <noscript><p class="vacio">Activa JavaScript para ver la lista, o entra directo en <a href="/80/">/80/</a>.</p></noscript>
+    </div>
   </section>
-</div>
+</main>
 
-<footer>TMV | Tu Mejor Versión · Hecho por Nil Marrugat</footer>
+<footer>
+  <div class="envoltura">
+    <span class="pie-marca">TMV <span>|</span> Tu Mejor Versión</span>
+    <nav aria-label="Pie"><a href="https://www.youtube.com/@TMV_podcast" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/tmv_podcast/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@tmv_podcast" target="_blank" rel="noopener">TikTok</a><a class="priv" href="/privacidad/">Privacidad</a></nav>
+  </div>
+</footer>
 
 <script>
-/* La lista sale de /recursos.json: para añadir un imán, añade una línea allí. */
+/* La lista sale de /recursos.json. Cada línea va a una sección con "seccion": "cursos" o "gratis" (sin "seccion" = gratis).
+   Campos opcionales: etiqueta (chip), firma (letra manuscrita tras el título), precio, boton. */
 (function(){
-  var ul=document.getElementById('tarjetas');
+  var barra=document.getElementById('barra');
+  function linea(){barra.classList.toggle('con-linea',scrollY>8)}
+  addEventListener('scroll',linea,{passive:true});linea();
+
+  var flecha='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+  var uls=document.querySelectorAll('ul[data-seccion]');
+  function aviso(ul,txt){ul.appendChild(el('li','vacio',txt))}
+  var ver=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');ver.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+
   fetch('/recursos.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(lista){
-    if(!lista.length){ul.appendChild(el('li','vacio','Pronto habrá algo aquí.'));return}
-    lista.forEach(function(r){
-      var li=el('li'), a=el('a','tarjeta'); a.href=r.ruta;
-      if(r.imagen){var f=el('figure'),i=el('img');i.src=r.imagen;i.alt='';i.loading='lazy';i.width=1400;i.height=1050;f.appendChild(i);a.appendChild(f)}
-      var c=el('div','tarjeta-cuerpo'), h=el('h3',null,r.titulo);
-      if(r.firma){h.appendChild(document.createTextNode(' '));h.appendChild(el('span','firma',r.firma))}
-      c.appendChild(h);
-      if(r.frase)c.appendChild(el('p',null,r.frase));
-      c.appendChild(el('span','ver','Abrir'));
-      a.appendChild(c); li.appendChild(a); ul.appendChild(li);
+    Array.prototype.forEach.call(uls,function(ul){
+      var sec=ul.getAttribute('data-seccion');
+      var items=lista.filter(function(r){return (r.seccion||'gratis')===sec});
+      if(!items.length){aviso(ul,'Pronto habrá algo aquí.');return}
+      items.forEach(function(r,n){
+        var li=el('li','aparece'), a=el('a','tarjeta '+(sec==='cursos'?'es-curso':'es-gratis')); a.href=r.ruta;
+        if(r.imagen){var f=el('figure'),i=el('img');i.src=r.imagen;i.alt='';i.loading='lazy';i.decoding='async';f.appendChild(i);a.appendChild(f)}
+        var c=el('div','cuerpo');
+        c.appendChild(el('span','chip',r.etiqueta||(sec==='cursos'?'Curso':'Gratis')));
+        var h=el('h3',null,r.titulo);
+        if(r.firma){h.appendChild(document.createTextNode(' '));h.appendChild(el('span','firma',r.firma))}
+        c.appendChild(h);
+        if(r.frase)c.appendChild(el('p',null,r.frase));
+        if(r.precio){var pr=el('p','precio');pr.innerHTML=r.precio;c.appendChild(pr)}
+        var v=el('span','ver');v.textContent=(r.boton||'Abrir')+' ';v.insertAdjacentHTML('beforeend',flecha);c.appendChild(v);
+        a.appendChild(c); li.appendChild(a); ul.appendChild(li);
+        li.style.transitionDelay=(n*80)+'ms';
+        if(ver)ver.observe(li);else li.classList.add('visto');
+      });
     });
   }).catch(function(){
-    var li=el('li','vacio');li.innerHTML='No se ha podido cargar la lista. Prueba a recargar la página.';ul.appendChild(li);
+    Array.prototype.forEach.call(uls,function(ul){aviso(ul,'No se ha podido cargar la lista. Prueba a recargar la página.')});
   });
 })();
 </script>
