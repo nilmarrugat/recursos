@@ -5,8 +5,9 @@ Repositorio de las webs de captación de Nil Marrugat (TMV | Tu Mejor Versión).
 ## Estructura
 
 ```
-index.html                  portada: lista de imanes, la lee de recursos.json
-recursos.json               una línea por imán publicado (ruta de la landing, título, firma, frase, imagen)
+index.html                  portada (web única de TMV): secciones Cursos y Recursos gratis, las lee de recursos.json
+recursos.json               una línea por curso o imán publicado: seccion ("cursos" o "gratis"), ruta, titulo, firma, frase, imagen y, opcionales, etiqueta, precio y boton
+img/                        imágenes de la portada (tarjeta del curso)
 404.html                    página para cualquier ruta que no existe, con botón a la portada
 <palabra>/index.html        landing del imán (formulario de Kit con doble opt-in)
 <palabra>/<ruta-oculta>/    la web del imán, a la que solo se llega al confirmar el correo
@@ -35,6 +36,7 @@ Si dos skills chocan, manda este archivo; si este archivo choca con lo que diga 
 ## Marca (por encima de cualquier skill)
 
 - **Estética:** minimalismo cálido lo-fi: papel cálido, luz de lámpara, grano de película suave. Nada genérico ni "de plantilla".
+- **Colores por sección (5-dic, Nil):** Cursos en naranja oscuro `#A43A0D` (el de la página del curso); Recursos gratis en el naranja `#EB7018`. La marca «TMV | Tu Mejor Versión» de todas las páginas lleva a la portada `/`.
 - **Color:** papel `#F7EFE3` · tinta café `#2B1D14` · texto `#4A3829` · gris `#7C6857` · línea `#E9DBC7` · tarjeta `#FFFAF2` · brasa `#3A2416` · naranja `#EB7018` (cifras, acentos, script) · fluorescente `#F8C043` (subrayados) · verde `#2CA74B` (solo checks).
 - **Tipografía:** Archivo Black (titulares, interletraje −0,07 em) · Cal Sans (subtítulos) · Mr Dafoe (script naranja, en minúsculas) · texto corrido: Inter de momento (pendiente de sustituir por una alternativa con más carácter, a decidir con Nil).
 - **Copy:** tono de Nil (18 años, directo, sin relleno). Nunca prometer atención personal ("te leo a todos"). Nunca inventar datos, testimonios ni cifras: solo los reales (p. ej. sus boletines: 1.º bach 8,8 de media final).
