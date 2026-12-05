@@ -28,6 +28,6 @@ Una cosa: al confirmar te apuntas también a la newsletter de TMV. Un correo a l
 
 ## Ejemplo aplicado (imán 80)
 
-- Asunto: Tu mapa 80/20 está a un clic
+- Asunto: Tu mapa 20/80 está a un clic
 - Botón: Abrir mi mapa
 - Frase: Con él vas a ver qué es lo imprescindible de cada tema, qué te sube nota y qué te puedes saltar sin miedo.
