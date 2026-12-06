@@ -41,6 +41,8 @@ Si dos skills chocan, manda este archivo; si este archivo choca con lo que diga 
 - **Tipografía:** Archivo Black (titulares, interletraje −0,07 em) · Cal Sans (subtítulos) · Mr Dafoe (script naranja, en minúsculas) · texto corrido: Inter de momento (pendiente de sustituir por una alternativa con más carácter, a decidir con Nil).
 - **Copy:** tono de Nil (18 años, directo, sin relleno). Nunca prometer atención personal ("te leo a todos"). Nunca inventar datos, testimonios ni cifras: solo los reales (p. ej. sus boletines: 1.º bach 8,8 de media final).
 - **Privacidad de imágenes reales:** tapar logos del colegio, números de identificación, firmas y nombres de terceros.
+- **Redes (6-dic, Nil):** Instagram `https://www.instagram.com/nilmarrugat_tmv/` · TikTok `https://www.tiktok.com/@nilmarrugat_tmv` · YouTube `https://www.youtube.com/@TMV_podcast`. La cuenta @tmv_podcast de Instagram y TikTok ya no existe: ningún enlace puede apuntar a ella.
+- **Web del imán (último paso):** botones «Abrir ChatGPT», «Abrir Gemini», «Abrir NotebookLM» y «Abrir Claude» (`https://claude.ai/new`), todos enlaces simples; el prompt se pega con «Copiar prompt». El método se escribe «20/80» (la URL `/80/` y la palabra clave «80» no cambian).
 - **Técnica:** HTML/CSS/JS sin dependencias de compilación; `noindex` en las webs de imanes; móvil primero (casi todo el tráfico llega desde Instagram).
 
 ## Publicar
