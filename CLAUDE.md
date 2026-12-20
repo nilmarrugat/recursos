@@ -19,6 +19,7 @@ _plantillas/correo-confirmacion.md   correo de confirmación de Kit (genérico, 
 - La **landing** es casi siempre la misma: cambian el titular, la promesa, el visual y la palabra clave. Se parte de `_base/` (`cp -r _base <palabra>`). Proceso completo de un imán nuevo: skill `web-imanes`.
 - La **web del imán** es lo que cambia de verdad en cada uno.
 - Imán activo: `80` (Mapa 20/80, vídeo CAPT-01).
+  - Imanes montados el 20-dic-2026 (Kit + ReplyRush + `recursos.json`): ARRANCA (Kit 10361834), MATERIAL (10361911), SIMULACRO (10361920), FICHA (10361928), CALENDARIO (10361934), FUGAS (10361938), CEREBRO (10361947), PRETEST (10361957), CLON (10361969). Misma estructura que el 80: `/X/`, `/X/gracias/`, `/X/<ruta-oculta>/`.
   - Landing: `/80/` (formulario propio → Kit, formulario `10219237`, `action=https://app.kit.com/forms/10219237/subscriptions`, campo `email_address`).
   - Tras suscribirse: `/80/gracias/`. Tras confirmar el correo (doble opt-in): `/80/mapa-k7q2/` (la web del imán).
   - ReplyRush: disparador global "80" → botón a `/80/`. La landing antigua de Kit (`f42a00a7d1`) queda como reserva y también redirige a `/80/mapa-k7q2/`.
